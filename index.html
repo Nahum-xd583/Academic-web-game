@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiverse: Gold & Matrix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="hud-superior">
+        <div class="hud-row stats">
+            <div class="stat pts">PTS: <span id="puntos">0</span></div>
+            <div class="stat cash">CASH: $<span id="dinero">0</span></div>
+            <div class="stat univ">UNIV: <span id="univ-dls">0</span></div>
+            <div class="stat gold">ORO: <span id="oro">0</span>g</div>
+        </div>
+        <div class="hud-row xp">
+            <span class="lvl-tag">LVL <span id="nivel">1</span></span>
+            <div class="xp-container"><div id="xp-fill"></div></div>
+        </div>
+    </div>
+
+    <div id="game-container">
+        <section class="panel inv">
+            <h3>🧳 MOCHILA</h3>
+            <div class="inv-grid">
+                <div>🌑 Materia: <span id="inv-materia">0</span></div>
+                <div>❤️ Alma: <span id="inv-soul">No</span></div>
+                <div>🏺 Jessica: <span id="inv-jessica">No</span></div>
+                <button id="btn-maquina-inv" onclick="usarMaquina()" style="display:none; background: #440044; color: #f0f; border: 1px solid #f0f; border-radius: 5px; padding: 5px; margin-top: 5px; width: 100%;">⚙️ USAR MÁQUINA</button>
+            </div>
+        </section>
+
+        <section class="panel game-panel">
+            <h1 id="pregunta">Cargando...</h1>
+            <input type="text" id="respuesta" placeholder="Respuesta o comando..." autofocus>
+            <button onclick="verificarRespuesta()" class="btn-main">EJECUTAR</button>
+            <div class="quick-ex">
+                <button onclick="puntosACash()">100 Pts ➔ $10</button>
+                <button onclick="cashAUniv()">$500 ➔ 1 Univ</button>
+            </div>
+        </section>
+
+        <section class="panel sans-panel">
+            <h2 class="white-neon">SANS' MARKET</h2>
+            <div class="grid">
+                <button onclick="buySans('libro', 50)">Libro ($50)</button>
+                <button onclick="buySans('gafas', 250)">Gafas AI ($250)</button>
+                <button onclick="buySans('habitacion', 500)">Habitación ($500)</button>
+                <button onclick="buySans('lab', 2000)">Laboratorio ($2k)</button>
+                <button onclick="buySans('jessica', 5000)">JESSICA ($5k)</button>
+                <button id="btn-soul-sans" onclick="darAlmaASans()" style="display:none; color:red; border-color: red;">DAR ALMA A SANS</button>
+            </div>
+        </section>
+
+        <section class="panel rick-panel">
+            <h2 class="blue-neon">RICK'S GARAGE</h2>
+            <div class="grid">
+                <button onclick="buyRick('materia', 50)">Materia Oscura (50 U)</button>
+                <button onclick="buyRick('maquina', 150)">Máquina (150 U)</button>
+                <button onclick="buyRick('undyne', 30)">Undyne (30 U)</button>
+                <button onclick="donarBillon()">Donar 1 Billón U</button>
+                <button onclick="buyRick('oro', 10)">5g Oro (10 U)</button>
+            </div>
+        </section>
+
+        <section id="morty-shop" class="panel morty-panel" style="display:none;">
+            <h2 class="yellow-neon">MORTY'S SHOP</h2>
+            <div class="grid">
+                <button onclick="alert('Morty: ¡Disfruta los links!')">Links Adultos</button>
+                <button onclick="alert('Morty: Es mi libreta personal...')">Libreta Masc.</button>
+                <button onclick="alert('Morty: Alphys te lo agradecerá.')">Libreta Fem.</button>
+                <button onclick="alert('Morty: ¿Un consolador? Qué raro eres...')">Consolador</button>
+                <button onclick="entregarJessica()" style="background: #ff0044;">ENTREGAR JESSICA</button>
+            </div>
+        </section>
+    </div>
+
+    <div id="matrix-console" style="display:none;">
+        <div class="c-header">ROOT@MATRIX <button onclick="toggleConsole()">[X]</button></div>
+        <div class="c-grid">
+            <button onclick="h_add('pts', 1000000)">+1M Pts</button>
+            <button onclick="h_add('cash', 10000)">+10K Cash</button>
+            <button onclick="h_add('gold', 100)">+100 Oro</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
